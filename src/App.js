@@ -1,24 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route,Navigate } from "react-router-dom";
+import Layout from "./Layout/Layout";
+import Dashboard from "./Components/Dashboard/Dashboard";
+import AuthPage from "./Auth/AuthPage";
+import ProtectedRoute from "./Auth/protectedRoute";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <BrowserRouter>
+      <Routes>
+        <Route path="/auth" element={<AuthPage/>} />
+
+         <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+        <Route
+          element={
+              <ProtectedRoute>
+                <Layout/>
+              </ProtectedRoute>
+          }
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Route path="/dashboard" element={<Dashboard/>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
